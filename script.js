@@ -2,13 +2,13 @@
 
 const television= [
     {
-        canal: 5, volumen : 1, encender : false
+        canal: 5, volumen : 5, encendido : false
     }
-
 ];
 
 //Referencias al Dom
 
+const contenedorTv = document.getElementById("contenedor-tv");
 const encender = document.getElementById("btn-encender");
 const subirvolumen = document.getElementById("btn-subirvolumen");
 const bajarvolumen = document.getElementById("btn-bajarvolumen");
@@ -18,21 +18,24 @@ const antcanal = document.getElementById("btn-antcanal");
 
 //Funciones
 
-const pantalla = (vistapantalla) => {
-    const volume = vistapantalla.canal <20 ? "" : "";
-    const channel = unEstudiante.volumen <100 ? "" : "";
+const configurartv = (vistapantalla) => {
+    const ledColor = vistapantalla.encendido ? "green" : "red";
+    const ledTexto = vistapantalla.encendido ? "ENCENDIDO" : "APAGADO";
 
-    const tele = `
-    <div class="tarjeta ${actpantalla}">
-    <h2>${pantalla.canal}</h2>
-    <p>Nota: ${pantalla.volumen}</p>
-    <p>${led}</p>
+    const contenido = vistapantalla.encendido 
+        ? `<h2>Canal: ${vistapantalla.canal}</h2><p>Volumen: ${vistapantalla.volumen}</p>`
+        : `<h2>PANTALLA APAGADA</h2>`;
+
+    return `
+    <div class="tarjeta" style="border: 3px solid #333; padding: 20px; width: 250px; text-align: center; margin: 20px auto; background-color: #f0f0f0;">
+        <div class="led" style="width: 15px; height: 15px; background-color: ${ledColor}; border-radius: 50%; margin: 0 auto 10px auto;"></div>
+        <p>LED: ${ledTexto}</p>
+        <div style="background-color: #222; color: #fff; padding: 20px; min-height: 100px; border-radius: 5px;">
+            ${contenido}
+        </div>
     </div>
     `;
-    return pantalla;
-}
-
-//Eventos
+};
 
 const renderizartv = (cambiospantalla) => {
     const tele = cambiospantalla.map(
@@ -41,8 +44,50 @@ const renderizartv = (cambiospantalla) => {
             return configtv;
         }
     );
-    television.innerHTML = tele.join("");
+    contenedorTv.innerHTML = tele.join("");
 };
+
+
+//Eventos
+
+encender.addEventListener("click", () => {
+    television[0].encendido = !television[0].encendido;
+    renderizartv(television);
+});
+
+subirvolumen.addEventListener("click", () => {
+    if (television[0].encendido && television[0].volumen < 100) {
+        television[0].volumen += 5;
+        renderizartv(television);
+    }
+});
+
+bajarvolumen.addEventListener("click", () => {
+    if (television[0].encendido && television[0].volumen > 0) {
+        television[0].volumen -= 5;
+        renderizartv(television);
+    }
+});
+
+sigcanal.addEventListener("click", () => {
+    if (television[0].encendido) {
+        television[0].canal += 1;
+        if (television[0].canal > 20) {
+            television[0].canal = 1;
+        }
+        renderizartv(television);
+    }
+});
+
+antcanal.addEventListener("click", () => {
+    if (television[0].encendido) {
+        television[0].canal -= 1;
+        if (television[0].canal < 1) {
+            television[0].canal = 20;
+        }
+        renderizartv(television);
+    }
+});
 
 
 //Llamadas a funciones
