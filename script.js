@@ -25,7 +25,7 @@ const pantalla = (vistapantalla) => {
     const tele = `
     <div class="tarjeta ${actpantalla}">
     <h2>${pantalla.canal}</h2>
-    <p>Nota: ${pantalla.volumenS}</p>
+    <p>Nota: ${pantalla.volumen}</p>
     <p>${led}</p>
     </div>
     `;
